@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nandhini S R — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0b0b0d;
+      --card:#0f1113;
+      --accent:#b49bd8;
+      --muted:#9aa3ae;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    html,body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      color:#e7e7ea;
+      background:linear-gradient(180deg,#050506 0%, #0b0b0d 60%);
+    }
+
+    /* Header */
+    header {
+      display:flex;align-items:center;justify-content:space-between;
+      position:fixed;top:0;left:0;right:0;
+      background:rgba(11,11,13,0.85);backdrop-filter:blur(10px);
+      z-index:10;padding:16px 60px;border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    .brand{display:flex;align-items:center;gap:16px}
+    .avatar{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#5a4aa8);display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b0b0d}
+    .title h1{margin:0;font-size:20px}
+    .title p{margin:0;color:var(--muted);font-size:13px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600;transition:0.3s}
+    nav a:hover{color:var(--accent);transform:scale(1.1)}
+
+    /* General */
+    main{margin-top:100px;}
+    .card{background:var(--card);border-radius:var(--radius);padding:40px;box-shadow:0 6px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03);max-width:900px;margin:60px auto;transition:all 0.4s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 8px 40px rgba(180,155,216,0.3)}
+    h2,h3{color:var(--accent);margin-bottom:12px;text-align:center}
+    p{color:#d7d7db;line-height:1.6;text-align:center;max-width:800px;margin:auto}
+
+    /* Hero Section (normal height) */
+    #hero {
+      background:linear-gradient(135deg,#1a1a1d 0%, #0c0c0d 100%);
+      text-align:center;
+      color:#fff;
+      padding:80px 20px 100px;
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+    #hero img {
+      width:160px;height:160px;border-radius:50%;border:3px solid var(--accent);
+      box-shadow:0 0 20px rgba(180,155,216,0.4);
+      margin-bottom:20px;transition:transform 0.4s;
+    }
+    #hero img:hover { transform:scale(1.05); }
+    #hero h1 {font-size:32px;margin:10px 0;}
+    #hero h3 {font-weight:600;color:var(--accent)}
+    #hero p {font-size:16px;max-width:700px;margin:auto;color:var(--muted)}
+
+    /* Skills & Chips */
+    .skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+    .chip{background:var(--glass);padding:10px 14px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,0.03);transition:all 0.3s ease}
+    .chip:hover{background:var(--accent);color:#0b0b0d;transform:translateY(-3px);}
+
+    /* Projects */
+    .projects .proj{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);margin-bottom:18px;border:1px solid rgba(255,255,255,0.03);transition:0.4s ease}
+    .projects .proj:hover{transform:scale(1.03);border-color:var(--accent);box-shadow:0 0 20px rgba(180,155,216,0.25);}
+    .proj .role{font-size:14px;color:var(--muted);margin-bottom:10px;text-align:center}
+    .proj-title{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:8px;text-align:center;transition:color 0.3s;}
+    .proj-title:hover{color:#e6d4ff;}
+
+    /* Form */
+    .form-row{display:flex;flex-direction:column;margin-bottom:12px;align-items:center}
+    label{text-align:left;color:var(--muted);font-size:13px;margin-bottom:6px;width:300px}
+    input[type="text"], input[type="email"], input[type="tel"]{
+      background:transparent;border:1px solid rgba(255,255,255,0.1);
+      padding:12px;border-radius:10px;color:#fff;font-size:14px;width:300px;transition:border 0.3s;
+    }
+    input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 10px rgba(180,155,216,0.3);}
+    .btn{padding:10px 16px;border-radius:10px;background:var(--accent);border:none;color:#0b0b0d;font-weight:700;cursor:pointer;margin:8px;transition:transform 0.2s;}
+    .btn:hover{transform:scale(1.05);background:#c5b3ef;}
+    .note{font-size:12px;color:var(--muted);text-align:center}
+
+    footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+    @media (max-width:700px){header{flex-direction:column;align-items:flex-start;padding:20px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="avatar">NS</div>
+      <div class="title">
+        <h1>Nandhini S R</h1>
+        <p>Final-year Electronics & Communication Engineering — CGPA 9.2</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="full-slide">
+      <img src="meee.jpeg" alt="Nandhini S R">
+      <h1>Hi, I'm <span style="color:var(--accent)">Nandhini S R</span></h1>
+      <h3>🌸 Passionate Learner | ECE Engineer | Innovator</h3>
+      <p>I'm a passionate learner with a curious mind, constantly exploring new technologies in Machine Learning and Software Development to bridge innovation with real-world impact. My goal is to grow each day while contributing meaningfully to the tech world.</p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="full-slide">
+      <div class="card">
+        <h3>Technical Skills</h3>
+        <div class="skills">
+          <span class="chip">Java</span><span class="chip">SQL</span>
+          <span class="chip">Google Colab</span><span class="chip">VS Code</span>
+          <span class="chip">Data Structures & Algorithms</span><span class="chip">Computer Networks</span>
+        </div>
+        <h3 style="margin-top:30px">Area of Interest</h3>
+        <div class="skills">
+          <span class="chip">Machine Learning</span><span class="chip">Database Management</span><span class="chip">Digital Electronics</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="full-slide">
+      <div class="card projects">
+        <h3>Projects</h3>
+        <div class="proj">
+          <div class="proj-title">Harnessing Energy from Non-Biodegradable Waste</div>
+          <div class="role"><strong>Project Lead</strong></div>
+          <p>Led a team of four to develop a waste-to-energy prototype converting ignited waste into electricity. Managed microcontroller programming, voltage monitoring, and hardware-software integration.</p>
+        </div>
+        <div class="proj">
+          <div class="proj-title">Fingerprint-Based Blood Group Detection Using CNN</div>
+          <div class="role"><strong>Machine Learning Engineer</strong></div>
+          <p>Developed supervised CNN models using 8,000 fingerprint images. Achieved 89.5% accuracy demonstrating CNN’s superiority in image-based pattern recognition.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="full-slide">
+      <div class="card">
+        <h3>Achievements & Certifications</h3>
+        <br>
+        
+        <p>Department Topper (CGPA 9.2, Rank 1/250).</p>
+        <p> Published project in IEEE with 500+ readers.</p>
+        <br>
+        <div class="skills">
+          <span class="chip">N5 - Japanese</span><span class="chip">Java Basics - Simplilearn</span>
+          <span class="chip">SQL - Great Learning</span><span class="chip">CCNA - Cisco</span>
+        </div>
+        <h3 style="margin-top:30px">Co-curricular & Training</h3>
+        <p>Presented project at Kongu College of Engineering (audience 100+). Completed Verilog HDL and Digital Logic training at Taras Systems.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="full-slide">
+      <div class="card">
+        <h3>Let's Connect 💬</h3>
+        <form id="contactForm" onsubmit="handleForm(event)">
+          <div class="form-row"><label for="name">Name</label><input id="name" type="text" required></div>
+          <div class="form-row"><label for="email">Email</label><input id="email" type="email" required></div>
+          <div class="form-row"><label for="phone">Phone</label><input id="phone" type="tel" placeholder="+91 9xxxxxxxxx" required></div>
+          <button class="btn" type="submit">Submit</button>
+          <button class="btn" type="button" onclick="fillSample()">Try Sample</button>
+          <p id="formMsg" class="note" style="display:none;margin-top:10px;"></p>
+        </form>
+        <div class="skills" style="margin-top:20px">
+          <a class="chip" href="tel:+919360085671">📞 +91 9360085671</a>
+          <a class="chip" href="mailto:nandhiniplaniyappan@gmail.com">✉️ Email</a>
+          <a class="chip" href="https://github.com/SRnandhini" target="_blank">🔗 GitHub</a>
+          <a class="chip" href="https://www.linkedin.com/in/nandhini-ravi-76067525a" target="_blank">🔗 LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© <span id="year"></span> Nandhini S R — Built with passion & precision 💜</small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function fillSample(){
+      document.getElementById('name').value='Ravi Kumar';
+      document.getElementById('email').value='ravi.k@example.com';
+      document.getElementById('phone').value='+91 9876543210';
+    }
+    function handleForm(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value;
+      const email=document.getElementById('email').value;
+      const phone=document.getElementById('phone').value;
+      localStorage.setItem('form',JSON.stringify({name,email,phone}));
+      const msg=document.getElementById('formMsg');
+      msg.style.display='block';
+      msg.textContent='✅ Thank you! Your details have been recorded.';
+      setTimeout(()=>{document.getElementById('contactForm').reset();},1200);
+    }
+  </script>
+</body>
+</html>
